@@ -1,5 +1,11 @@
 # @wbce/projen-directus
 
+## 0.1.5
+
+### Patch Changes
+
+- e324642: Run the schema migration with `CREATE SCHEMA IF NOT EXISTS`, so `apply-schema` no longer fails with `schema "tiger_data" already exists` when the target schema belongs to an extension.
+
 ## 0.1.4
 
 ### Patch Changes
