@@ -134,7 +134,7 @@ export async function applySQLSnapshot(dbConfig: DbConfig): Promise<void> {
   try {
     await pgClient.query('BEGIN');
     logger.info('Applying the schema migration');
-    await pgClient.query(sqlMigration);
+    await pgClient.query(sqlMigration.replace(/CREATE SCHEMA (?!IF NOT EXISTS)/g, 'CREATE SCHEMA IF NOT EXISTS '));
     //strategy to apply data :
     //- remove the constraint
     //- upsert the data
